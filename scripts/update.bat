@@ -21,7 +21,12 @@ REM ============================================================================
 
 REM -- defaults ----------------------------------------------------------------
 if not defined REPO set REPO=jmh273/yt-mp3-tool
-if not defined INSTALL_DIR set INSTALL_DIR=C:\Tools\YT-MP3
+REM Update the copy this script sits in. Looking only at C:\Tools made every run
+REM from another folder re-download and install a second copy there.
+set "SELF_DIR=%~dp0"
+set "SELF_DIR=%SELF_DIR:~0,-1%"
+if not defined INSTALL_DIR if exist "%SELF_DIR%\yt-mp3-tool.exe" set "INSTALL_DIR=%SELF_DIR%"
+if not defined INSTALL_DIR set "INSTALL_DIR=C:\Tools\YT-MP3"
 
 echo [update] Repo:    %REPO%
 echo [update] Install: %INSTALL_DIR%
