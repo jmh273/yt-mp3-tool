@@ -46,6 +46,10 @@
 ## 7. 驗收
 
 - [ ] 7.1 ⏳ 人工驗收（需真實 Google 帳號 + 乾淨機器）：依 SELF-HOST-SETUP.md 走全流程，成功授權並下載一首 MP3。留待 repo 公開、發第一個開源 release 後執行。
+  - **已知未驗**（2026-12-29 使用者決定不再執行，據此結案；保持未勾代表沒有驗過）：
+    - 沒有人在乾淨電腦上依 `docs/SELF-HOST-SETUP.md` 從頭走完：申請 GCP 憑證 → 授權 → 下載一首 MP3。
+    - 7.3 併入本條的「無 gh、無 token 環境匿名執行 `update.bat`」也沒有實跑。
+    - 已驗的部分只到 2.2：發行檔不含憑證，缺憑證登入時有中文引導。
 - [x] 7.2 邏輯驗證：build.bat 已不複製 client_secret + 5b 防呆（混入即 build 失敗）；ffmpeg/mp3gain/THIRD-PARTY-NOTICES 均 stage。實體 zip 內容由 CI build 最終確認。
 - [x] 7.3 端到端驗證：update.bat 混合認證——token 路徑（私有過渡期）查詢+下載實測通過（111.9MB PK zip）；匿名路徑（公開後）查詢/解析機制已驗。無 gh 環境的匿名實跑留待公開後 7.1 一併驗。
 - [x] 7.4 main.py py_compile 通過；LICENSE/THIRD-PARTY-NOTICES.txt/docs 檔案存在性確認。
