@@ -9,7 +9,9 @@
 ## 2. 缺憑證的執行期中文引導（self-host-packaging）
 
 - [x] 2.1 `backend/main.py`：`_find_client_secret()` 回 None 時的登入錯誤訊息改為繁中、指向 docs/SELF-HOST-SETUP.md 與「放到 exe 同目錄」
-- [ ] 2.2 手動驗證：移走 `client_secret.json` 啟動 → 嘗試登入 → 看到引導訊息（併入 Group 7）
+- [x] 2.2 手動驗證：移走 `client_secret.json` 啟動 → 嘗試登入 → 看到引導訊息（併入 Group 7）
+  - 2026-12-29 由 agent 以 Release `v0.24.4` 的 zip 實跑（解到暫存目錄、`USERPROFILE` 指到空目錄、埠 8917）：zip 內沒有 `client_secret.json`；`GET /auth/login` 回 500，`detail` 是完整的繁中引導（到 Google Cloud Console 建憑證、放到 exe 同資料夾、見 `docs/SELF-HOST-SETUP.md`）。登入頁 `LoginView.vue` 把 `e.message` 顯示在畫面上，這一段是讀程式碼確認，沒有用瀏覽器看。
+  - 同次發現：`GET /auth/login/drive` 缺憑證時只回「找不到 client_secret.json」，沒有引導文字。
 
 ## 3. update.bat 改 URL 下載（self-host-updater）
 
